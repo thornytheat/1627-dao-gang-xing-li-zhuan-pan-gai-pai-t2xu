@@ -3,6 +3,7 @@ from dataclasses import replace
 
 from ..arrival_manifests.service import known_labels
 from ..belt_stump_ensemble.service import score
+from ..occupancy_bounds.service import build_receipts
 from ..settings import METRIC_LABEL, TARGET
 from .contracts import Assessment, Folds, Paired, ScoreCard
 from .evaluation import apply_calibration, calibrate, evaluate, percentile
@@ -22,6 +23,8 @@ def paired(signals, intake, after, before, reference_day, model):
             score(model, item),
             score(model, item, baseline=True),
             labels[item.record.case_id].occurred,
+            labels[item.record.case_id].available,
+            item.record.day,
         )
         for item in signals
         if after <= item.record.day < before
@@ -101,6 +104,23 @@ def backcheck(signals, intake, bounds, model):
         and overall["observed_support"] >= 16
     )
     return Assessment(steps, radius, gate, report)
+
+
+def replay_receipts(signals, intake, bounds, model):
+    """独立回放段的占盘回执，截止日为快照前一日。
+
+    截止日之后才确认的回执不进入当班上界；线上试算与离线回放共用
+    occupancy_bounds 中的同一估计函数，保证上界一致。
+    """
+    holdout = paired(
+        signals,
+        intake,
+        bounds.calibrate_before,
+        bounds.validate_before,
+        bounds.snapshot - 1,
+        model,
+    )
+    return build_receipts(holdout, bounds.snapshot - 1)
 
 
 def score_card(model, assessment, signal):

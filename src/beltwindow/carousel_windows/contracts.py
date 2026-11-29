@@ -18,6 +18,10 @@ class Request:
     reason: str
     details: tuple[str, ...]
     next_step: str
+    # 本组占盘上界（min）与据此向上取整的留位格数；转人工时为空。
+    occupancy_bound: int | None = None
+    # 最紧联程余量（min），用于额度排序时优先保护赶联程的航班。
+    slack_minutes: float | None = None
 
 
 @dataclass(frozen=True)

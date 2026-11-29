@@ -13,4 +13,6 @@
 - `terminal_shift`
 - `carousel_windows`
 
+各组占盘上界、收缩权重、回放超时率与转人工原因在 `/api/plan` 返回的 `signal_ranges.occupancy_bounds`，逐单留位上界与联程余量见 `decisions[].occupancy_bound`、`decisions[].slack_minutes`，并随 `/api/decisions.csv` 导出。
+
 `GET /api/decisions.csv` 导出本次候选。`POST /api/releases` 接受规划请求的原参数及 `expected_generation`、`run_id`。重试同一个运行标识返回原版本，试图用过期版本登记其他方案返回 409。

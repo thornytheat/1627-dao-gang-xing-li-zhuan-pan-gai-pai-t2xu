@@ -8,6 +8,8 @@ const reasons = {
   CROSS_SHIFT: '作业跨班', BUSINESS_LOCK: '前置条件锁定', TRUST_REVIEW: '需要人工确认', BELOW_ACTION: '低于处置门限',
   MISSING_DECISION_FIELD: '关键字段缺测', BACKTEST_GATE: '回放核验未通过', REGIME_CHANGED: '分布偏移',
   LOW_SUPPORT: '可比样本不足', OUT_OF_REFERENCE: '读数超出参考',
+  OCCUPANCY_REPLAY_REVIEW: '占盘回放转人工', INSUFFICIENT_DECIDABLE_REPLAY: '可判定回放不足',
+  REPLAY_OVERDUE_RATE: '回放超时率超两成', NO_FINISHED_REPLAY: '无已卸完回放',
 };
 const nfmt = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 });
 
@@ -66,6 +68,16 @@ function showDetails(row) {
   const list = node('dl', null, {class: 'ticket-values'});
   const items = [['模型估计', displayValue(row)], ['窗口与额度', durationLabel(row)],
     ['特征参考', evidence.feature_reference], ['采用结果', row.source === 'trained' ? '历史拟合' : '分组基线']];
+  if (row.occupancy_bound !== null) {
+    items.push(['占盘上界 / min', `${number(row.occupancy_bound)}（留位 ${number(row.units)} 格）`]);
+  }
+  if (row.slack_minutes !== null) items.push(['最紧联程余量 / min', number(row.slack_minutes)]);
+  const boundEvidence = evidence.occupancy_bound;
+  if (boundEvidence?.manual_review) {
+    items.push(['占盘回放', (boundEvidence.reasons || []).map(r => reasons[r] || r).join(' · ')]);
+  } else if (boundEvidence?.overdue_rate !== null && boundEvidence.overdue_rate !== undefined) {
+    items.push(['回放超时率', `${Math.round(boundEvidence.overdue_rate * 1000) / 10}%`]);
+  }
   if (row.low !== null) items.push(['估计区间', `${number(row.low)} – ${number(row.high)}`]);
   const operation = evidence.operational_check;
   if (operation) items.push([operation.impact_label, number(operation.impact)], [operation.headroom_label, number(operation.headroom)]);

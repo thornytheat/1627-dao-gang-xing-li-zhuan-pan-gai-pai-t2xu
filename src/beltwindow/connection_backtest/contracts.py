@@ -19,6 +19,8 @@ class Paired:
     predicted: float
     incumbent: float
     occurred: bool
+    available: int | None = None
+    day: int | None = None
 
 
 @dataclass(frozen=True)

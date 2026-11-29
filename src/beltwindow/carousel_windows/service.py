@@ -17,7 +17,7 @@ def quota(value: int) -> int:
     return value
 
 
-def allocate(pairs, capacity: int, snapshot=None) -> Allocation:
+def allocate(pairs, capacity: int, snapshot=None, bound_book=None) -> Allocation:
     return allocate_requests(
         [
             project_request(
@@ -26,6 +26,7 @@ def allocate(pairs, capacity: int, snapshot=None) -> Allocation:
                 snapshot + 1 + (card.signal.record.day - snapshot + 11) // 3
                 if snapshot is not None
                 else None,
+                bound_book,
             )
             for card, gate in pairs
         ],
@@ -37,10 +38,12 @@ def allocate_requests(requests, capacity: int) -> Allocation:
     capacity = quota(capacity)
     if len({row.case_id for row in requests}) != len(requests):
         raise ValueError("分派队列存在重复单据")
+    # 联程余量越紧越先占额度，避免留宽上界把赶联程的航班挤出备盘窗口。
     ordered = sorted(
         requests,
         key=lambda row: (
             -row.priority,
+            row.slack_minutes if row.slack_minutes is not None else float("inf"),
             -row.estimate,
             row.calendar_day,
             row.tick,
