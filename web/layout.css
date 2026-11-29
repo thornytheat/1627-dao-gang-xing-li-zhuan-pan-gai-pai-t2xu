@@ -1,0 +1,59 @@
+
+.kpis {grid-area:metrics} .picture {grid-area:picture} .queue-panel {grid-area:queue}
+.detail-panel {grid-area:details} .replay {grid-area:replay}
+
+.frame {grid-template-columns:minmax(0,1fr); border-top:4px solid var(--accent)}
+nav {padding:13px 3.2vw;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand {margin-right:auto;color:var(--ink)}
+.workspace {padding:22px 3.2vw}
+.topbar {grid-template-columns:minmax(0,1fr) max-content}
+.sheet {grid-template-columns:1.36fr .72fr .66fr;grid-template-areas:"metrics metrics metrics" "picture picture replay" "queue queue details"}
+.kpis {border-block:1px solid var(--line);background:var(--surface)}
+.kpi + .kpi {border-left:1px solid var(--line)}
+.picture {border-top:3px solid var(--accent)}
+.picture canvas {height:218px}
+
+body {margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-ui); font-size:14px; min-width:0; font-size:13px;letter-spacing:.012em}
+.topbar .context {font-size:12px;letter-spacing:.075em;text-transform:uppercase}
+.picture,.queue-panel {box-shadow:0 0 0 1px #101e2c inset}
+.picture .panel-title span {background:#263e55;padding:4px 8px;font-weight:700}
+.picture canvas {background:#13263a;border-bottom:1px solid #345675}
+.queue-panel table {font-family:var(--font-num);font-size:12px}
+.queue-panel th {color:#b7cbe0;background:#20364a;letter-spacing:.07em}
+.queue-panel td {border-top:1px dotted #35516b}
+.queue-panel tr:nth-child(even):not([data-selected=true]) {background:#1c3045}
+.filters select,.filters input {border-color:#355777;background:#132438}
+.state-label {display:inline-block;font-size:12px; border:1px solid var(--line); padding:3px 5px; white-space:nowrap; border-width:0 0 0 2px; padding-inline:8px;color:#d3e5f3}
+.tag-held,.tag-manual {color:var(--warning); border-left-color:#e7bd80;color:#ffdc93}
+.kpi strong {font:750 clamp(19px,2.6vw,34px)/1 var(--font-num); font-variant-numeric:tabular-nums; color:#d8eefe;font-weight:800}
+.kpi:nth-child(2) strong {color:var(--accent)}
+.replay {background:#15283b;border-left:2px solid #3e6384}
+.replay strong {color:#b6ddf0}
+.is-selection h3 {font-family:var(--font-num)}
+.operation-message {display:flex; flex-wrap:wrap; column-gap:12px; align-items:center; min-height:22px; color:var(--muted); font-size:13px; letter-spacing:.02em;margin-top:6px}
+
+.turn-strip {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px;padding-top:9px;border-top:1px solid #395775}
+.turn-strip h3 {grid-column:1/-1;color:#94b9d1;font-family:var(--font-num);font-size:11px;font-weight:700;letter-spacing:.12em}
+.turn-strip dl {display:contents}
+.turn-strip .scene-row {background:#273d54;border-left:3px solid #83d0f2; padding:6px 9px}
+.turn-strip dt {color:#a9cce3;font-family:var(--font-num);font-size:11px;overflow-wrap:anywhere}
+.turn-strip dd {margin:3px 0 0;color:#f4faff;font-weight:650}
+.turn-strip [data-empty] {grid-column:1/-1;color:#bbd1e2}
+@media(max-width:520px){.turn-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.turn-strip .scene-row:last-child{grid-column:1/-1}}
+
+.queue-panel .panel-title {border-bottom:1px solid #405a72;padding:2px 0 9px}
+.queue-panel .panel-title h2 {font-size:15px;font-weight:800;color:#d0e5f3}
+.queue-panel .panel-title span {font-family:var(--font-num);color:#8eb9d8}
+.queue-panel .table-scroll {border:1px solid #304e67}
+.queue-panel .row-button:hover {color:#96ddff}
+.controls input:focus {border-color:#97bddb;background:#1b3850}
+.controls .secondary:hover:enabled {border-color:#a0c2da;background:#2b4860}
+nav a:not(:first-child):hover {color:#badff6;text-decoration:underline}
+.frame .replay li {padding-inline:3px}
+.frame .replay li:last-child {border-bottom:1px solid #35516b}
+.statusbar a {text-underline-offset:4px}
+.detail-panel .panel-title h2 {color:#b2d4e9;letter-spacing:.06em}
+.detail-panel .ticket-values {grid-template-columns:minmax(0,1fr) minmax(62px,auto)}
+.detail-panel .ticket-values dt {color:#abc5d8}
+.detail-panel .ticket-values dd {color:#e2f0f6}
+@media(max-width:520px){.picture canvas{height:155px}.controls input{width:74px}.workspace{padding:12px 11px}}

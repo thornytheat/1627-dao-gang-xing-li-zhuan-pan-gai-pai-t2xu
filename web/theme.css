@@ -1,0 +1,6 @@
+:root {
+  --bg:#101f32; --surface:#182b40; --ink:#e5eef7; --muted:#9ab2ca; --line:#2e4b65;
+  --accent:#83d0f2; --accent-soft:#2e5672; --warning:#ffdc93; --button-text:#101f32;
+  --font-ui:"Trebuchet MS", "PingFang SC", sans-serif; --font-display:"Trebuchet MS", "PingFang SC", sans-serif; --font-num:DIN Alternate, Menlo, monospace;
+  --radius:3px; --pad:17px; --gap:13px; --row:36px; --control:38px;
+}
